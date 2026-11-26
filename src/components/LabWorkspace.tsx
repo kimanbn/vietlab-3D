@@ -15,6 +15,7 @@ import { RollingShapesLab } from '../labs/RollingShapesLab';
 import { BalanceScaleLab } from '../labs/BalanceScaleLab';
 import { EarthLayersLab } from '../labs/EarthLayersLab';
 import { StatesOfMatterLab } from '../labs/StatesOfMatterLab';
+import { Fuels3DLab, type FuelType } from '../labs/Fuels3DLab';
 import { LightShadowLab } from '../labs/LightShadowLab';
 import { Magnets3DLab } from '../labs/Magnets3DLab';
 import { FrictionRampLab } from '../labs/FrictionRampLab';
@@ -61,6 +62,10 @@ export const LabWorkspace: React.FC<LabWorkspaceProps> = ({ lab, onBack }) => {
   const [cell, setCell] = useState<'plant' | 'animal'>('plant');
   const [memb, setMemb] = useState(true);
   const [temp, setTemp] = useState(-10);
+  const [fuelType, setFuelType] = useState<FuelType>('coal');
+  const [oxygen, setOxygen] = useState(45);
+  const [crushed, setCrushed] = useState(false);
+  const [burning, setBurning] = useState(true);
   const [layer, setLayer] = useState<'all' | 'crust' | 'mantle' | 'core'>('all');
   const [circ, setCirc] = useState<'series' | 'parallel'>('series');
   const [swOn, setSwOn] = useState(true);
@@ -112,6 +117,7 @@ export const LabWorkspace: React.FC<LabWorkspaceProps> = ({ lab, onBack }) => {
           {lab.id === 'box-unfold-3d' && <BoxUnfoldLab unfoldPercent={unfold} isCube={cube} />}
           {lab.id === 'cell-structure-3d' && <Cell3DLab cellType={cell} showMembrane={memb} isPaused={paused} />}
           {lab.id === 'states-of-matter-3d' && <StatesOfMatterLab temperature={temp} />}
+          {lab.id === 'fuels-3d-grade6' && <Fuels3DLab fuelType={fuelType} oxygenLevel={oxygen} crushed={crushed} isBurning={burning} />}
           {lab.id === 'earth-layers-3d' && <EarthLayersLab selectedLayer={layer} isPaused={paused} />}
           {lab.id === 'atom-bohr-3d' && <AtomBohrLab atomicNumber={zNum} isPaused={paused} />}
           {lab.id === 'electric-circuit-3d' && <ElectricCircuitLab circuitMode={circ} isSwitchOn={swOn} />}
@@ -233,6 +239,16 @@ export const LabWorkspace: React.FC<LabWorkspaceProps> = ({ lab, onBack }) => {
                     <button onClick={() => setTemp(25)} className="rounded border bg-slate-50 py-1.5 text-xs">💧 Lỏng</button>
                     <button onClick={() => setTemp(110)} className="rounded border bg-slate-50 py-1.5 text-xs">☁️ Khí</button>
                   </div>
+                </>}
+                {lab.id === 'fuels-3d-grade6' && <>
+                  <div className="grid grid-cols-2 gap-1.5">
+                    {([['coal', '🪨 Than đá'], ['wood', '🪵 Củi gỗ'], ['gas', '🔥 Khí Gas'], ['gasoline', '⛽ Xăng']] as const).map(([k, l]) => <button key={k} onClick={() => setFuelType(k)} className={`rounded-lg border py-2 text-xs font-semibold ${fuelType === k ? bOn : bOff}`}>{l}</button>)}
+                  </div>
+                  <div className="flex justify-between text-xs font-medium"><span>Khí Oxygen (O₂)</span><span className="font-mono font-bold text-sky-600">{oxygen}%</span></div>
+                  <input type="range" min={20} max={100} value={oxygen} onChange={(e) => setOxygen(+e.target.value)} className="w-full accent-sky-600" />
+                  {(fuelType === 'coal' || fuelType === 'wood') && <button onClick={() => setCrushed(!crushed)} className={`w-full rounded-lg border py-2 text-xs font-semibold ${crushed ? bOn : bOff}`}>{crushed ? '✅ Đã đập/chẻ nhỏ' : '🪓 Đập nhỏ / Chẻ nhỏ'}</button>}
+                  <button onClick={() => setBurning(!burning)} className={`w-full rounded-lg py-2 text-xs font-bold text-white ${burning ? 'bg-rose-600' : 'bg-emerald-600'}`}>{burning ? '🧯 Tắt lửa' : '🔥 Châm lửa'}</button>
+                  <div className={`rounded-xl border p-3 text-center font-mono text-xs font-bold ${oxygen >= 75 ? 'border-sky-300 bg-sky-50 text-sky-900' : oxygen >= 50 ? 'border-amber-300 bg-amber-50 text-amber-900' : 'border-rose-300 bg-rose-50 text-rose-900'}`}>{!burning ? 'Bếp đang tắt' : oxygen >= 75 ? '🔵 LỬA XANH: Cháy hoàn toàn!' : oxygen >= 50 ? '🟠 LỬA VÀNG: Cháy vừa' : '💨 THIẾU O₂: Nhiều khói đen!'}</div>
                 </>}
                 {lab.id === 'earth-layers-3d' && <div className="grid grid-cols-2 gap-2">
                   {([{ k: 'all', l: 'Tất cả 3 lớp' }, { k: 'crust', l: '🔵 Vỏ' }, { k: 'mantle', l: '🟠 Manti' }, { k: 'core', l: '🟡 Nhân' }] as const).map((x) => <button key={x.k} onClick={() => setLayer(x.k)} className={`rounded-lg border py-2 text-xs font-semibold ${layer === x.k ? bOn : bOff}`}>{x.l}</button>)}

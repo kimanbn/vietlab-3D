@@ -26,7 +26,7 @@ export const SUBJECTS: { key: SubjectKey; label: string; color: string }[] = [
 ];
 
 export const GRADES: { key: GradeKey; label: string }[] = [
-  { key: 'all', label: 'Tất cả (21)' },
+  { key: 'all', label: 'Tất cả (22)' },
   { key: 'cambridge-3', label: '🇬🇧 Cambridge Stage 3' },
   { key: 'grade-1', label: 'Lớp 1' },
   { key: 'grade-2', label: 'Lớp 2' },
@@ -238,6 +238,25 @@ export const LABS_DATA: LabItem[] = [
       'Thể lỏng: trượt lên nhau; Thể khí: chuyển động hỗn loạn.',
     ],
     quiz: { question: 'Ở thể nào các phân tử chỉ dao động tại chỗ?', options: ['Thể rắn', 'Thể lỏng', 'Thể khí'], correctIndex: 0, explanation: 'Ở thể rắn các hạt liên kết rất chặt.' },
+  },
+  {
+    id: 'fuels-3d-grade6', code: 'FUELS 3D LAB', title: 'Một số nhiên liệu & Sự cháy 3D',
+    subtitle: 'Thử nghiệm đốt Than đá, Củi, Khí Gas, Xăng dầu và điều chỉnh lượng Oxygen, độ nhỏ nhiên liệu.',
+    subject: 'chemistry', subjectLabel: 'KHTN 6 • Bài 14 (KNTT)', grade: 'grade-6', gradeLabel: 'Lớp 6',
+    textbookRef: 'KHTN 6 — Bài 14: Một số nhiên liệu',
+    summary: 'Bật lửa, tăng lượng khí Oxygen (O₂) và đập nhỏ nhiên liệu rắn để ngọn lửa cháy xanh, tỏa nhiều nhiệt.',
+    textbookPoints: [
+      'Phân loại nhiên liệu: Rắn (củi, than đá, nến), Lỏng (xăng, dầu hỏa, cồn), Khí (khí gas, khí tự nhiên, biogas).',
+      'Tính chất chung đặc trưng: DỄ CHÁY và TỎA NHIỀU NHIỆT.',
+      'Để nhiên liệu cháy hoàn toàn: (1) Cung cấp đủ không khí/Oxygen; (2) Tăng diện tích tiếp xúc (chẻ nhỏ củi, đập nhỏ than).',
+      'An toàn cháy nổ: Khóa van bình gas trước khi tắt bếp; KHÔNG dùng nước dập đám cháy xăng dầu vì xăng dầu nhẹ hơn nước nổi lên làm lửa lan rộng.',
+    ],
+    quiz: {
+      question: 'Biện pháp nào giúp củi hoặc than đá cháy hoàn toàn, tỏa nhiều nhiệt và ít khói đen nhất?',
+      options: ['Chất đống thật dày và bịt kín cửa lò', 'Chẻ nhỏ củi / đập nhỏ than và cung cấp đủ Oxygen', 'Tưới thêm nước lên than đang cháy'],
+      correctIndex: 1,
+      explanation: 'Chẻ nhỏ tăng diện tích tiếp xúc với Oxygen, kết hợp thổi khí cấp đủ Oxygen giúp nhiên liệu cháy hoàn toàn.',
+    },
   },
   {
     id: 'earth-layers-3d', code: 'EARTH STRUCTURE LAB', title: 'Cấu tạo bên trong Trái Đất',
